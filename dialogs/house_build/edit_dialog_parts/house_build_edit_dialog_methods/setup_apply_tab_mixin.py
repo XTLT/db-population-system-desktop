@@ -169,6 +169,43 @@ class HouseBuildEditDialogSetupApplyTabMixin:
         grid3.addWidget(self.e_village_date, 1, 4, 1, 2)
         layout.addWidget(box_village)
 
+        # ---- 材料8 会议记录结论（选了就直接打印文字，不再打勾选框）----
+        box_meeting = QGroupBox("会议记录结论（材料8，选好后 PDF 直接打印文字）")
+        grid4 = QGridLayout(box_meeting)
+        self.cmb_meeting_truthful = QComboBox()
+        self.cmb_meeting_qualified = QComboBox()
+        self.cmb_meeting_dispute = QComboBox()
+        self.cmb_meeting_dispute_valid = QComboBox()
+        self.cmb_meeting_approve = QComboBox()
+        for value, text in MEETING_YES_NO_OPTIONS:
+            self.cmb_meeting_truthful.addItem(text, value)
+            self.cmb_meeting_qualified.addItem(text, value)
+            self.cmb_meeting_dispute_valid.addItem(text, value)
+        for value, text in MEETING_DISPUTE_OPTIONS:
+            self.cmb_meeting_dispute.addItem(text, value)
+        for value, text in MEETING_APPROVE_OPTIONS:
+            self.cmb_meeting_approve.addItem(text, value)
+        for combo in (self.cmb_meeting_truthful, self.cmb_meeting_qualified,
+                      self.cmb_meeting_dispute, self.cmb_meeting_dispute_valid,
+                      self.cmb_meeting_approve):
+            combo.setFont(font)
+        grid4.addWidget(self._lbl("申请情况属实"), 0, 0)
+        grid4.addWidget(self.cmb_meeting_truthful, 0, 1)
+        grid4.addWidget(self._lbl("符合条件及要求"), 0, 2)
+        grid4.addWidget(self.cmb_meeting_qualified, 0, 3)
+        grid4.addWidget(self._lbl("相邻权利人有异议"), 1, 0)
+        grid4.addWidget(self.cmb_meeting_dispute, 1, 1)
+        grid4.addWidget(self._lbl("异议成立（有异议时填）"), 1, 2)
+        grid4.addWidget(self.cmb_meeting_dispute_valid, 1, 3)
+        grid4.addWidget(self._lbl("会议是否通过"), 2, 0)
+        grid4.addWidget(self.cmb_meeting_approve, 2, 1)
+        hint = QLabel("未选的项 PDF 仍打印 □ 留手填，保存前会提醒补选；"
+                      "多户共用一张会议记录、各户情况不一致时按户分别成文。")
+        hint.setWordWrap(True)
+        hint.setStyleSheet("color: #888; font-size: 12px;")
+        grid4.addWidget(hint, 3, 0, 1, 4)
+        layout.addWidget(box_meeting)
+
         layout.addStretch()
         scroll.setWidget(inner)
         outer.addWidget(scroll)

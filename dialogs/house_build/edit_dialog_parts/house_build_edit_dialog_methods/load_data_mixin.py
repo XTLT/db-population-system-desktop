@@ -46,6 +46,11 @@ class HouseBuildEditDialogLoadDataMixin:
         self.e_village_opinion.setPlainText(data.get('village_opinion', ''))
         self.e_village_leader.setText(data.get('village_leader', ''))
         self.e_village_date.setText(data.get('village_date', ''))
+        combo_set(self.cmb_meeting_truthful, data.get('meeting_truthful', ''))
+        combo_set(self.cmb_meeting_qualified, data.get('meeting_qualified', ''))
+        combo_set(self.cmb_meeting_dispute, data.get('meeting_dispute', ''))
+        combo_set(self.cmb_meeting_dispute_valid, data.get('meeting_dispute_valid', ''))
+        combo_set(self.cmb_meeting_approve, data.get('meeting_approve', ''))
 
         self.e_ap_land_area.setText(data.get('approval_land_area', ''))
         self.e_ap_foundation.setText(data.get('approval_foundation_area', ''))

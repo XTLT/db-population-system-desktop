@@ -61,6 +61,11 @@ class HouseBuildEditDialogCollectDataMixin:
             'village_opinion': self.e_village_opinion.toPlainText().strip(),
             'village_leader': self.e_village_leader.text().strip(),
             'village_date': self.e_village_date.text().strip(),
+            'meeting_truthful': text_of(self.cmb_meeting_truthful),
+            'meeting_qualified': text_of(self.cmb_meeting_qualified),
+            'meeting_dispute': text_of(self.cmb_meeting_dispute),
+            'meeting_dispute_valid': text_of(self.cmb_meeting_dispute_valid),
+            'meeting_approve': text_of(self.cmb_meeting_approve),
             'approval_land_area': self.e_ap_land_area.text().strip(),
             # 与申请表重复的项统一取申请表，界面只读镜像
             'approval_foundation_area': self.e_foundation_area.text().strip(),

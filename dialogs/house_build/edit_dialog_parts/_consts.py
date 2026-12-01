@@ -25,6 +25,11 @@ LAND_TYPE_OPTIONS = [
 
 YES_NO_OPTIONS = [('', '未选择'), ('1', '1.是'), ('2', '2.否')]
 
+# 材料8 会议记录结论：值直接存中文，导出时按值打印文字（不再打 □）
+MEETING_YES_NO_OPTIONS = [('', '未选择'), ('是', '是'), ('否', '否')]
+MEETING_DISPUTE_OPTIONS = [('', '未选择'), ('有', '有'), ('无', '无')]
+MEETING_APPROVE_OPTIONS = [('', '未选择'), ('同意', '同意'), ('不同意', '不同意')]
+
 STATUS_OPTIONS = [('draft', '草稿'), ('submitted', '已提交'), ('approved', '已审批')]
 
 MEMBER_HEADERS = ['姓名', '年龄', '与户主关系', '身份证号', '户口所在地']
