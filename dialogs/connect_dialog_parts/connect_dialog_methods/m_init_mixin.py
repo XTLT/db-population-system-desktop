@@ -10,6 +10,6 @@ class ConnectDialogMInitMixin:
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("连接服务器")
-        self.setFixedSize(500, 280)
+        self.setFixedSize(520, 330)
         self.server_url = None
         self._setup_ui()

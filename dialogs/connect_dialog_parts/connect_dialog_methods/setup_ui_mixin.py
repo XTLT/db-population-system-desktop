@@ -69,6 +69,21 @@ class ConnectDialogSetupUiMixin:
         
         layout.addWidget(self.cmb_server)
 
+        # 证书状态 + 导入证书目录（一村一套证书，换村只换证书不重装）
+        cert_row = QHBoxLayout()
+        cert_row.setSpacing(8)
+        self.lbl_cert = QLabel("")
+        self.lbl_cert.setFont(QFont(FONT_NAME, FONT_SIZE - 1))
+        self.lbl_cert.setStyleSheet("color: #666;")
+        cert_row.addWidget(self.lbl_cert, 1)
+
+        self.btn_cert = QPushButton("导入证书…")
+        self.btn_cert.setFont(QFont(FONT_NAME, FONT_SIZE - 1))
+        self.btn_cert.clicked.connect(self._choose_cert_dir)
+        cert_row.addWidget(self.btn_cert)
+        layout.addLayout(cert_row)
+        self._refresh_cert_status()
+
         # 按钮区域
         btn_layout = QHBoxLayout()
         btn_layout.setSpacing(10)
@@ -86,3 +101,37 @@ class ConnectDialogSetupUiMixin:
         btn_layout.addWidget(btn_local)
 
         layout.addLayout(btn_layout)
+
+    def _refresh_cert_status(self):
+        from ..funcs import get_cert_status
+
+        status = get_cert_status()
+        self.lbl_cert.setText(status['text'])
+        color = {'ok': '#00875A', 'partial': '#B25E00', 'missing': '#CC0000'}.get(status['state'], '#666')
+        self.lbl_cert.setStyleSheet(f"color: {color};")
+        self.lbl_cert.setToolTip(status['dir'])
+
+    def _choose_cert_dir(self):
+        from PyQt6.QtWidgets import QFileDialog
+        from ..funcs import copy_cert_files
+
+        src = QFileDialog.getExistingDirectory(self, "选择该村的证书文件夹（含 server.crt / client.crt / client.key）")
+        if not src:
+            return
+
+        copied, missing = copy_cert_files(src)
+        self._refresh_cert_status()
+        if not copied:
+            QMessageBox.warning(self, "导入失败", "所选文件夹里没有 .crt / .key 证书文件。")
+            return
+        if missing:
+            QMessageBox.warning(
+                self, "证书不完整",
+                "已复制：%s\n缺少：%s\n\n缺文件时无法连接服务器，请确认选的是该村的证书文件夹。"
+                % ("、".join(copied), "、".join(missing))
+            )
+        else:
+            QMessageBox.information(
+                self, "证书已导入",
+                "已导入该村证书：%s\n\n客户端会立即用新证书连接，无需重启。" % "、".join(copied)
+            )
