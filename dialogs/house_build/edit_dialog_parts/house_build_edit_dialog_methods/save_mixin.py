@@ -53,6 +53,9 @@ class HouseBuildEditDialogSaveMixin:
         new_id = saved.get('id') or self.app_id
         if new_id:
             self.app_id = new_id
+        # 用服务端返回的照片（含新生成的 id）刷新，下次保存就不用重传 base64
+        if isinstance(saved.get('photos'), list):
+            self._load_photos(saved)
         self.txt_app_no.setText(saved.get('app_no', self.txt_app_no.text()))
         QMessageBox.information(
             self, "完成",

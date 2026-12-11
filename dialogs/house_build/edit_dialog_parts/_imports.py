@@ -5,10 +5,10 @@ from PyQt6.QtWidgets import (
     QTableWidget, QTableWidgetItem, QHeaderView, QAbstractItemView,
     QComboBox, QLineEdit, QMessageBox, QFileDialog, QGridLayout,
     QTabWidget, QWidget, QTextEdit, QFormLayout, QGroupBox,
-    QScrollArea, QFrame,
+    QScrollArea, QFrame, QListWidget, QListWidgetItem,
 )
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QFont
+from PyQt6.QtCore import Qt, QBuffer, QIODevice, QByteArray, QSize
+from PyQt6.QtGui import QFont, QIcon, QPixmap, QImage
 
 from core.config import FONT_NAME, FONT_SIZE, BTN_SAVE_COLOR, BTN_CANCEL_COLOR
 from network.client import (

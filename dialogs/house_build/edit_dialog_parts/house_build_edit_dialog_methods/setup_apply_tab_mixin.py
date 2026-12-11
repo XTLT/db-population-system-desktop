@@ -52,7 +52,7 @@ class HouseBuildEditDialogSetupApplyTabMixin:
         layout.addWidget(box_owner)
 
         # ---- 家庭成员 ----
-        box_members = QGroupBox("家庭成员（本表最多打印 5 人，按户内成员顺序）")
+        box_members = QGroupBox("家庭成员（按户内成员顺序，人数不限）")
         vbox_m = QVBoxLayout(box_members)
         self.tbl_members = QTableWidget()
         self.tbl_members.setFont(font)

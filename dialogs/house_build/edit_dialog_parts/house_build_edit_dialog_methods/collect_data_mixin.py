@@ -78,4 +78,5 @@ class HouseBuildEditDialogCollectDataMixin:
             'approvals': approvals,
             'status': text_of(self.cmb_status) or 'draft',
             'members': member_rows(self.tbl_members),
+            'photos': self._collect_photos(),
         }
